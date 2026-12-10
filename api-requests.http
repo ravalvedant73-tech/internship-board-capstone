@@ -1,0 +1,35 @@
+### List (page 1)
+GET http://localhost:3000/api/internships?page=1&limit=6
+
+### Search + filter
+GET http://localhost:3000/api/internships?q=node&mode=Remote
+
+### Filters for dropdowns
+GET http://localhost:3000/api/internships/filters
+
+### Detail
+GET http://localhost:3000/api/internships/INT-101
+
+### Apply (201)
+POST http://localhost:3000/api/internships/INT-101/applications
+Content-Type: application/json
+
+{ "applicant_name": "Vedant Raval", "applicant_email": "vedant@example.com", "phone": "+91 95107 90244", "message": "Keen to learn.", "consent": true }
+
+### Apply again with the same email (409)
+POST http://localhost:3000/api/internships/INT-101/applications
+Content-Type: application/json
+
+{ "applicant_name": "Vedant Raval", "applicant_email": "vedant@example.com", "consent": true }
+
+### Invalid input (400)
+POST http://localhost:3000/api/internships/INT-101/applications
+Content-Type: application/json
+
+{ "applicant_name": "", "applicant_email": "nope", "consent": false }
+
+### SQL injection attempt is just text (200, no results)
+GET http://localhost:3000/api/internships?q=' OR '1'='1
+
+### Unknown internship (404)
+GET http://localhost:3000/api/internships/INT-999

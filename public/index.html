@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internship Board</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Internship Board</h1>
+      <p class="sub">Find an internship and apply in minutes.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="filters" class="filters" role="search" aria-label="Search internships">
+      <div class="field grow">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Title, skill, domain or location" maxlength="100" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="domain">Domain</label>
+        <select id="domain"><option value="">All domains</option></select>
+      </div>
+      <div class="field">
+        <label for="mode">Work mode</label>
+        <select id="mode"><option value="">All modes</option></select>
+      </div>
+      <button type="button" id="reset" class="btn btn-ghost">Reset</button>
+    </form>
+
+    <p id="result-count" class="count" aria-live="polite"></p>
+
+    <!-- Loading / error / empty states live here; the list is rendered into #list -->
+    <div id="state" class="state" role="status" aria-live="polite" hidden></div>
+    <ul id="list" class="grid" aria-busy="false"></ul>
+
+    <nav id="pager" class="pager" aria-label="Pagination" hidden>
+      <button type="button" id="prev" class="btn btn-ghost">&larr; Previous</button>
+      <span id="page-info"></span>
+      <button type="button" id="next" class="btn btn-ghost">Next &rarr;</button>
+    </nav>
+  </main>
+
+  <dialog id="apply-dialog" aria-labelledby="dialog-title">
+    <form id="apply-form" novalidate>
+      <h2 id="dialog-title">Apply</h2>
+      <p id="dialog-sub" class="sub"></p>
+
+      <div class="field">
+        <label for="applicant_name">Full name *</label>
+        <input id="applicant_name" name="applicant_name" type="text" maxlength="80" autocomplete="name" required aria-describedby="applicant_name-err">
+        <p class="err" id="applicant_name-err"></p>
+      </div>
+      <div class="field">
+        <label for="applicant_email">Email *</label>
+        <input id="applicant_email" name="applicant_email" type="email" maxlength="254" autocomplete="email" required aria-describedby="applicant_email-err">
+        <p class="err" id="applicant_email-err"></p>
+      </div>
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="phone-err">
+        <p class="err" id="phone-err"></p>
+      </div>
+      <div class="field">
+        <label for="message">Why are you a good fit? (optional)</label>
+        <textarea id="message" name="message" rows="4" maxlength="500" aria-describedby="message-err message-count"></textarea>
+        <p class="hint" id="message-count">0 / 500</p>
+        <p class="err" id="message-err"></p>
+      </div>
+      <div class="field check">
+        <input id="consent" name="consent" type="checkbox" aria-describedby="consent-err">
+        <label for="consent">I agree that my details may be used to process this application.</label>
+        <p class="err" id="consent-err"></p>
+      </div>
+
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button type="button" id="cancel" class="btn btn-ghost">Close</button>
+        <button type="submit" id="submit" class="btn">Submit application</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
