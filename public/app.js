@@ -141,7 +141,14 @@
   });
   for (const id of ['domain', 'mode']) $(id).addEventListener('change', (e) => { state[id] = e.target.value; state.page = 1; loadList(); });
   $('filters').addEventListener('submit', (e) => e.preventDefault());
-  $('reset').addEventListener('click', () => { $('filters').reset(); Object.assign(state, { q: '', domain: '', mode: '', page: 1 }); loadList(); });
+  // NOTE: the button id must not be "reset" - inside a <form>, an element with id="reset" hides form.reset()
+$('reset-filters').addEventListener('click', () => {
+  clearTimeout(debounce);
+  $('q').value = ''; $('domain').value = ''; $('mode').value = '';
+  Object.assign(state, { q: '', domain: '', mode: '', page: 1 });
+  loadList();
+  $('q').focus();
+});
   $('prev').addEventListener('click', () => { state.page = Math.max(1, state.page - 1); loadList(); window.scrollTo({ top: 0 }); });
   $('next').addEventListener('click', () => { state.page += 1; loadList(); window.scrollTo({ top: 0 }); });
 

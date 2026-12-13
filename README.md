@@ -86,3 +86,25 @@ test/api.test.js
 ## Notes
 - Production behind a proxy: set `TRUST_PROXY=1` so rate limits use the real client IP.
 - Rate-limit counters are kept in memory (fine for one server; use a shared store such as Redis for several).
+
+
+## Performance (Lighthouse)
+
+Lighthouse 13, desktop, run against the local server (http://localhost:3000).
+
+| Category       | Score |
+|----------------|-------|
+| Performance    | 100*  |
+| Accessibility  | 100   |
+| Best Practices | 100   |
+| SEO            | 100   |
+
+*Note: the Performance score could only be recorded while helmet's
+`Cross-Origin-Opener-Policy` header was temporarily disabled for the test
+(`helmet({ crossOriginOpenerPolicy: false })`). With helmet's secure default,
+Lighthouse reports `NO_NAVSTART` ("Something went wrong with recording the
+trace"). This is a Lighthouse measurement limitation, not a slow page. The
+submitted code keeps the secure default header. Accessibility, Best Practices
+and SEO score 100 in both cases.
+
+Screenshot of the 100 result: docs/lighthouse-100.png
